@@ -10,7 +10,6 @@ export default function Home() {
           alt="Logo Pizzaria"
           width={252}
           height={72}
-          priority
         />
 
         <form className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
@@ -22,6 +21,7 @@ export default function Home() {
               id="email"
               type="email"
               autoComplete="email"
+              required
               placeholder="Digite o email"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
             />
@@ -38,6 +38,7 @@ export default function Home() {
               id="password"
               type="password"
               autoComplete="current-password"
+              required
               placeholder="Digite a senha"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
             />
@@ -53,7 +54,7 @@ export default function Home() {
         <span className="text-sm text-gray-100">
           Ainda não tem uma conta?{' '}
           <Link
-            href="/register"
+            href="/signup"
             className="font-semibold text-dark-700 underline-offset-4 transition-colors hover:underline"
           >
             Cadastra-se
