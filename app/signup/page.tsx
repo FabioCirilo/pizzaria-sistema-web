@@ -1,7 +1,34 @@
+import { api } from '@/services/api'
 import Image from 'next/image'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 export default function Signup() {
+  async function handleRegister(formData: FormData) {
+    'use server'
+
+    const name = formData.get('name')
+    const email = formData.get('email')
+    const password = formData.get('password')
+
+    if (name === '' || email === '' || password === '') {
+      return
+    }
+
+    try {
+      await api.post('/users', {
+        name,
+        email,
+        password
+      })
+    } catch (err) {
+      console.log('Error')
+      console.log(err)
+    }
+
+    redirect('/')
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-dark-900 px-4">
       <div className="flex w-full max-w-md flex-col items-center gap-8">
@@ -11,7 +38,10 @@ export default function Signup() {
           width={252}
           height={72}
         />
-        <form className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <form
+          action={handleRegister}
+          className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8"
+        >
           <div className="flex flex-col gap-2">
             <label htmlFor="name" className="text-sm font-medium text-white">
               Nome
@@ -19,7 +49,7 @@ export default function Signup() {
             <input
               id="name"
               type="text"
-              autoComplete="email"
+              name="name"
               required
               placeholder="Digite o email"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
@@ -32,7 +62,7 @@ export default function Signup() {
             <input
               id="email"
               type="email"
-              autoComplete="email"
+              name="email"
               required
               placeholder="Digite o email"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
@@ -49,7 +79,7 @@ export default function Signup() {
             <input
               id="password"
               type="password"
-              autoComplete="current-password"
+              name="password"
               required
               placeholder="Digite a senha"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
