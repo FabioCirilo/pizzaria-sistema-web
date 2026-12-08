@@ -1,7 +1,39 @@
+import { api } from '@/services/api'
 import Image from 'next/image'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
 export default function Home() {
+  async function handleLogin(formData: FormData) {
+    'use server'
+
+    const email = formData.get('email')
+    const password = formData.get('password')
+
+    if (email === '' && password === '') {
+      return
+    }
+
+    try {
+      const response = await api.post('/session', {
+        email,
+        password
+      })
+
+      if (!response.data.token) {
+        return
+      }
+
+      console.log(response)
+    } catch (err) {
+      console.log('Err')
+      console.log(err)
+      return
+    }
+
+    redirect('/dashboard')
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-dark-900 px-4">
       <div className="flex w-full max-w-md flex-col items-center gap-8">
@@ -12,7 +44,10 @@ export default function Home() {
           height={72}
         />
 
-        <form className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <form
+          action={handleLogin}
+          className="flex w-full flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8"
+        >
           <div className="flex flex-col gap-2">
             <label htmlFor="email" className="text-sm font-medium text-white">
               Email
@@ -20,7 +55,7 @@ export default function Home() {
             <input
               id="email"
               type="email"
-              autoComplete="email"
+              name="email"
               required
               placeholder="Digite o email"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
@@ -37,7 +72,7 @@ export default function Home() {
             <input
               id="password"
               type="password"
-              autoComplete="current-password"
+              name="password"
               required
               placeholder="Digite a senha"
               className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"

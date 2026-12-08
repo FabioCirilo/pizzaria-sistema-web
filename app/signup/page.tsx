@@ -24,6 +24,7 @@ export default function Signup() {
     } catch (err) {
       console.log('Error')
       console.log(err)
+      return
     }
 
     redirect('/')
