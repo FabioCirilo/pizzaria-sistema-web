@@ -1,4 +1,5 @@
 import { api } from '@/services/api'
+import { cookies } from 'next/headers'
 import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -25,6 +26,17 @@ export default function Home() {
       }
 
       console.log(response)
+
+      // * Guardar token do usuario
+      const expressTime = 60 * 60 * 24 * 30 * 1000
+      const cookieStore = await cookies()
+
+      cookieStore.set('session', response.data.token, {
+        maxAge: expressTime,
+        path: '/',
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production'
+      })
     } catch (err) {
       console.log('Err')
       console.log(err)
