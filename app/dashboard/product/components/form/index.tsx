@@ -3,19 +3,31 @@
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
 import { ChangeEvent, useState } from 'react'
+import { toast } from 'react-toastify'
+
+const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
 export function Form() {
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
 
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
-    if (e.target.files && e.target.files[0]) {
-      const image = e.target.files[0]
+    const file = e.target.files?.[0]
 
-      setImage(image)
-      setPreviewImage(URL.createObjectURL(image))
-      console.log(image)
+    if (!file) return
+
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      toast.error('Envie apenas imagens (PNG, JPEG ou WebP)')
+      e.target.value = ''
+      return
     }
+
+    if (previewImage) {
+      URL.revokeObjectURL(previewImage)
+    }
+
+    setImage(file)
+    setPreviewImage(URL.createObjectURL(file))
   }
 
   return (
@@ -48,7 +60,7 @@ export function Form() {
               fill={true}
               quality={100}
               priority
-              className="object-cover"
+              className="object-contain"
             />
           )}
         </label>
