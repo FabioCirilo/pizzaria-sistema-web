@@ -1,0 +1,58 @@
+'use client'
+
+import { UploadCloud } from 'lucide-react'
+import Image from 'next/image'
+import { ChangeEvent, useState } from 'react'
+
+export function Form() {
+  const [image, setImage] = useState<File>()
+  const [previewImage, setPreviewImage] = useState('')
+
+  function handleFile(e: ChangeEvent<HTMLInputElement>) {
+    if (e.target.files && e.target.files[0]) {
+      const image = e.target.files[0]
+
+      setImage(image)
+      setPreviewImage(URL.createObjectURL(image))
+      console.log(image)
+    }
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-8">
+      <h1 className="mb-6 text-center text-2xl font-bold text-white sm:text-3xl">
+        Novo Formulario
+      </h1>
+
+      <form className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+        <label className="group relative flex aspect-video w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-white/20 bg-dark-900 transition-colors hover:border-green-900 focus-within:border-green-900">
+          {!previewImage && (
+            <span className="flex flex-col items-center gap-2 text-gray-100 transition-colors group-hover:text-green-900">
+              <UploadCloud size={30} />
+              <span className="text-sm">Clique para enviar uma imagem</span>
+            </span>
+          )}
+
+          <input
+            type="file"
+            required
+            accept="image/png, image/jpeg, image/webp"
+            onChange={handleFile}
+            className="sr-only"
+          />
+
+          {previewImage && (
+            <Image
+              alt="Imagem do preview"
+              src={previewImage}
+              fill={true}
+              quality={100}
+              priority
+              className="object-cover"
+            />
+          )}
+        </label>
+      </form>
+    </main>
+  )
+}
