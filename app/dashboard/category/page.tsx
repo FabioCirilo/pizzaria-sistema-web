@@ -1,6 +1,7 @@
 import { api } from '@/services/api'
 import { Button } from '../components/button'
 import { getCookieServer } from '@/lib/cookieServer'
+import { redirect } from 'next/navigation'
 
 export default function Category() {
   async function handleRegister(formData: FormData) {
@@ -24,7 +25,10 @@ export default function Category() {
       })
     } catch (err) {
       console.log(err)
+      return
     }
+
+    redirect('/dashboard')
   }
 
   return (
