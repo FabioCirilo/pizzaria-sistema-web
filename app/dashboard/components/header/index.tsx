@@ -1,8 +1,19 @@
+'use client'
 import { LogOut } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { logout } from '../../service/actions/auth'
 
 export function Header() {
+  const router = useRouter()
+
+  async function handleLogout() {
+    await logout()
+    router.replace('/')
+    router.refresh()
+  }
+
   return (
     <header className="sticky top-0 z-10 border-b border-white/10 bg-dark-900/90 backdrop-blur">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-4">
@@ -30,7 +41,7 @@ export function Header() {
             Produto
           </Link>
 
-          <form action="">
+          <form action={handleLogout}>
             <button
               type="submit"
               aria-label="Sair"
