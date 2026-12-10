@@ -8,7 +8,16 @@ import { toast } from 'react-toastify'
 
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
-export function Form() {
+interface CategoryProps {
+  id: string
+  name: string
+}
+
+interface Props {
+  categories: CategoryProps[]
+}
+
+export function Form({ categories }: Props) {
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
 
@@ -71,12 +80,11 @@ export function Form() {
           aria-label="Categoria"
           className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white focus:border-green-900"
         >
-          <option value="1" className="bg-dark-900">
-            Pizza
-          </option>
-          <option value="2" className="bg-dark-900">
-            Drinks
-          </option>
+          {categories.map((category, index) => (
+            <option key={category.id} value={index} className="bg-dark-900">
+              {category.name}
+            </option>
+          ))}
         </select>
 
         <input
@@ -103,7 +111,7 @@ export function Form() {
           className="min-h-32 resize-y rounded-lg border border-white/10 bg-dark-900 p-4 text-white placeholder:text-gray-100 focus:border-green-900"
         ></textarea>
 
-        <Button name="Cadastrar" />
+        <Button name="Cadastrar produto" />
       </form>
     </main>
   )
