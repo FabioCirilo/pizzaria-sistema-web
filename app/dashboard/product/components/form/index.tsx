@@ -1,6 +1,8 @@
 'use client'
 
 import { Button } from '@/app/dashboard/components/button'
+import { getCookieClient } from '@/lib/cookieClient'
+import { api } from '@/services/api'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
 import { ChangeEvent, useState } from 'react'
@@ -20,6 +22,35 @@ interface Props {
 export function Form({ categories }: Props) {
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
+
+  async function handleRegisterProduct(formData: FormData) {
+    const category = formData.get('category')
+    const name = formData.get('name')
+    const price = formData.get('price')
+    const description = formData.get('description')
+
+    if (!name || !category || !price || !description || !image) return
+
+    const data = new FormData()
+
+    data.append('name', name)
+    data.append('price', price)
+    data.append('description', description)
+    data.append('categoryId', categories[Number(category)].id)
+    data.append('file', image)
+
+    const token = await getCookieClient()
+
+    console.log('TOKEN:', token)
+
+    await api.post('/product', data, {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+
+    console.log('Cadastrado com sucesso')
+  }
 
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -46,7 +77,10 @@ export function Form({ categories }: Props) {
         Novo Formulario
       </h1>
 
-      <form className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8">
+      <form
+        action={handleRegisterProduct}
+        className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8"
+      >
         <label className="group relative flex aspect-video w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border-2 border-dashed border-white/20 bg-dark-900 transition-colors hover:border-green-900 focus-within:border-green-900">
           {!previewImage && (
             <span className="flex flex-col items-center gap-2 text-gray-100 transition-colors group-hover:text-green-900">
