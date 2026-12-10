@@ -1,5 +1,6 @@
 'use client'
 
+import { Button } from '@/app/dashboard/components/button'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
 import { ChangeEvent, useState } from 'react'
@@ -64,6 +65,45 @@ export function Form() {
             />
           )}
         </label>
+
+        <select
+          name="category"
+          aria-label="Categoria"
+          className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white focus:border-green-900"
+        >
+          <option value="1" className="bg-dark-900">
+            Pizza
+          </option>
+          <option value="2" className="bg-dark-900">
+            Drinks
+          </option>
+        </select>
+
+        <input
+          type="text"
+          name="name"
+          placeholder="Digite o nome do produto"
+          required
+          className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
+        />
+
+        <input
+          type="text"
+          inputMode="decimal"
+          name="price"
+          placeholder="Digite o preco"
+          required
+          className="h-12 rounded-lg border border-white/10 bg-dark-900 px-4 text-white placeholder:text-gray-100 focus:border-green-900"
+        />
+
+        <textarea
+          placeholder="Digite a descrição do produto"
+          name="description"
+          required
+          className="min-h-32 resize-y rounded-lg border border-white/10 bg-dark-900 p-4 text-white placeholder:text-gray-100 focus:border-green-900"
+        ></textarea>
+
+        <Button name="Cadastrar" />
       </form>
     </main>
   )
