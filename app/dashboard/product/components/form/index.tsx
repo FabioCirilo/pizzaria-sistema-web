@@ -1,8 +1,7 @@
 'use client'
 
 import { Button } from '@/app/dashboard/components/button'
-import { getCookieClient } from '@/lib/cookieClient'
-import { api } from '@/services/api'
+import { createProduct } from '@/app/dashboard/service/actions/product'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
 import { ChangeEvent, useState } from 'react'
@@ -28,7 +27,7 @@ export function Form({ categories }: Props) {
     const description = formData.get('description')
 
     if (!name || !category || !price || !description || !image) {
-      toast.warning('Preencha todos os campos')
+      toast.error('Preencha todos os campos e escolha uma imagem')
       return
     }
 
@@ -37,20 +36,16 @@ export function Form({ categories }: Props) {
     data.append('name', name)
     data.append('price', price)
     data.append('description', description)
-    data.append('categoryId', categories[Number(category)].id)
+    data.append('category_id', categories[Number(category)].id)
     data.append('file', image)
 
-    const token = await getCookieClient()
+    const result = await createProduct(data)
 
-    console.log('TOKEN:', token)
-    try {
-      await api.post('/product', data, {
-        headers: { Authorization: `Bearer ${token}` }
-      })
-    } catch (err) {
-      console.log(err)
+    if (result?.error) {
+      toast.error(result.error)
       return
     }
+
     toast.success('Produto cadastrado com sucesso')
   }
 
