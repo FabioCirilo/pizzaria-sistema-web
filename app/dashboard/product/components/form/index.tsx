@@ -4,6 +4,7 @@ import { Button } from '@/app/dashboard/components/button'
 import { createProduct } from '@/app/dashboard/service/actions/product'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
+import { useRouter } from 'next/navigation'
 import { ChangeEvent, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function Form({ categories }: Props) {
+  const router = useRouter()
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
 
@@ -47,6 +49,7 @@ export function Form({ categories }: Props) {
     }
 
     toast.success('Produto cadastrado com sucesso')
+    router.push('/dashboard')
   }
 
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
