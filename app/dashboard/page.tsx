@@ -21,13 +21,11 @@ async function getOrders(): Promise<OrderProps[] | []> {
   }
 }
 export default async function Dashboard() {
-  const order = await getOrders()
-
-  console.log(order)
+  const orders = await getOrders()
 
   return (
     <>
-      <Orders />
+      <Orders orders={orders} />
     </>
   )
 }

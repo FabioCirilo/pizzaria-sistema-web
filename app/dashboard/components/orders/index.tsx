@@ -1,6 +1,11 @@
+import { OrderProps } from '@/lib/order.type'
 import { RefreshCcw } from 'lucide-react'
 
-export function Orders() {
+interface Props {
+  orders: OrderProps
+}
+
+export function Orders({ orders }: Props) {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
       <section className="mb-6 flex items-center justify-between">
@@ -18,13 +23,16 @@ export function Orders() {
       </section>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <button
-          type="button"
-          className="flex h-16 items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/5 pr-4 text-left transition-colors hover:border-green-900/50 hover:bg-white/10"
-        >
-          <div className="h-full w-2 shrink-0 bg-green-900" />
-          <span className="font-semibold text-white">Mesa 10</span>
-        </button>
+        {orders.map(order => (
+          <button
+            key={order.id}
+            type="button"
+            className="flex h-16 items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/5 pr-4 text-left transition-colors hover:border-green-900/50 hover:bg-white/10"
+          >
+            <div className="h-full w-2 shrink-0 bg-green-900" />
+            <span className="font-semibold text-white">Mesa {order.table}</span>
+          </button>
+        ))}
       </section>
     </main>
   )
