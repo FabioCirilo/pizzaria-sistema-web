@@ -2,7 +2,7 @@ import { OrderProps } from '@/lib/order.type'
 import { RefreshCcw } from 'lucide-react'
 
 interface Props {
-  orders: OrderProps
+  orders: OrderProps[]
 }
 
 export function Orders({ orders }: Props) {
