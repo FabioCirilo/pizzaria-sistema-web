@@ -43,13 +43,14 @@ export function Form({ categories }: Props) {
     const token = await getCookieClient()
 
     console.log('TOKEN:', token)
-
-    await api.post('/product', data, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    })
-
+    try {
+      await api.post('/product', data, {
+        headers: { Authorization: `Bearer ${token}` }
+      })
+    } catch (err) {
+      console.log(err)
+      return
+    }
     toast.success('Produto cadastrado com sucesso')
   }
 

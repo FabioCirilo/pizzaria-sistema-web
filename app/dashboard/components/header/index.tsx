@@ -25,6 +25,7 @@ export function Header() {
             alt="Logo Pizzaria"
             width={168}
             height={48}
+            loading="eager"
           />
         </Link>
 
