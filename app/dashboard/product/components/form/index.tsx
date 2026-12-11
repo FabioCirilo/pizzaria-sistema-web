@@ -5,11 +5,8 @@ import { getCookieClient } from '@/lib/cookieClient'
 import { api } from '@/services/api'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
-import { useRouter } from 'next/router'
 import { ChangeEvent, useState } from 'react'
 import { toast } from 'sonner'
-
-const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
 interface CategoryProps {
   id: string
@@ -21,7 +18,6 @@ interface Props {
 }
 
 export function Form({ categories }: Props) {
-  const router = useRouter()
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
 
@@ -55,26 +51,20 @@ export function Form({ categories }: Props) {
     })
 
     toast.success('Produto cadastrado com sucesso')
-    router.push('/dashboard')
   }
 
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
+    if (e.target.files && e.target.files[0]) {
+      const image = e.target.files[0]
 
-    if (!file) return
+      if (image.type !== 'image/jpeg' && image.type !== 'image/png') {
+        toast.error('Formato proibido')
+        return
+      }
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      toast.error('Envie apenas imagens (PNG, JPEG ou WebP)')
-      e.target.value = ''
-      return
+      setImage(image)
+      setPreviewImage(URL.createObjectURL(image))
     }
-
-    if (previewImage) {
-      URL.revokeObjectURL(previewImage)
-    }
-
-    setImage(file)
-    setPreviewImage(URL.createObjectURL(file))
   }
 
   return (
