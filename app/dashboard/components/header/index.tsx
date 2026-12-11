@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { logout } from '../../service/actions/auth'
+import { toast } from 'sonner'
 
 export function Header() {
   const router = useRouter()
@@ -11,6 +12,7 @@ export function Header() {
   async function handleLogout() {
     await logout()
     router.replace('/')
+    toast.success('Sessão terminada')
     router.refresh()
   }
 

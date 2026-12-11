@@ -5,8 +5,9 @@ import { getCookieClient } from '@/lib/cookieClient'
 import { api } from '@/services/api'
 import { UploadCloud } from 'lucide-react'
 import Image from 'next/image'
+import { useRouter } from 'next/router'
 import { ChangeEvent, useState } from 'react'
-import { toast } from 'react-toastify'
+import { toast } from 'sonner'
 
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function Form({ categories }: Props) {
+  const router = useRouter()
   const [image, setImage] = useState<File>()
   const [previewImage, setPreviewImage] = useState('')
 
@@ -29,7 +31,10 @@ export function Form({ categories }: Props) {
     const price = formData.get('price')
     const description = formData.get('description')
 
-    if (!name || !category || !price || !description || !image) return
+    if (!name || !category || !price || !description || !image) {
+      toast.warning('Preencha todos os campos')
+      return
+    }
 
     const data = new FormData()
 
@@ -49,7 +54,8 @@ export function Form({ categories }: Props) {
       }
     })
 
-    console.log('Cadastrado com sucesso')
+    toast.success('Produto cadastrado com sucesso')
+    router.push('/dashboard')
   }
 
   function handleFile(e: ChangeEvent<HTMLInputElement>) {
