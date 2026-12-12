@@ -1,8 +1,11 @@
 'use client'
 
 import { OrderContext } from '@/providers/order'
-import { X } from 'lucide-react'
+import { ImageOff, X } from 'lucide-react'
+import Image from 'next/image'
 import { use } from 'react'
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'
 
 const currency = new Intl.NumberFormat('pt-AO', {
   style: 'currency',
@@ -56,20 +59,39 @@ export function ModalOrder() {
               items.map(item => (
                 <section
                   key={item.id}
-                  className="flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-4"
+                  className="flex gap-4 rounded-xl border border-white/10 bg-white/5 p-4"
                 >
-                  <span className="text-white">
-                    {item.amount} -{' '}
-                    <b className="font-semibold text-green-900">
-                      {item.product.name}
-                    </b>
-                  </span>
-                  <span className="text-sm text-gray-100">
-                    {item.product.description}
-                  </span>
-                  <span className="text-sm text-white">
-                    {currency.format(item.product.price * item.amount)}
-                  </span>
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-dark-900">
+                    {item.product.image ? (
+                      <Image
+                        src={`${API_URL}/files/${item.product.image}`}
+                        alt={item.product.name}
+                        fill
+                        sizes="64px"
+                        unoptimized
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-gray-100">
+                        <ImageOff size={20} />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <span className="text-white">
+                      {item.amount} -{' '}
+                      <b className="font-semibold text-green-900">
+                        {item.product.name}
+                      </b>
+                    </span>
+                    <span className="text-sm text-gray-100">
+                      {item.product.description}
+                    </span>
+                    <span className="text-sm text-white">
+                      {currency.format(item.product.price * item.amount)}
+                    </span>
+                  </div>
                 </section>
               ))
             )}

@@ -18,7 +18,7 @@ interface OrderItemProps {
     name: string
     price: number
     description: string
-    image: string
+    image: string | null
     category_id: string
   }
   order: {
