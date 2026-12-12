@@ -10,11 +10,12 @@ const currency = new Intl.NumberFormat('pt-AO', {
 })
 
 export function ModalOrder() {
-  const { onRequestClose, order } = use(OrderContext)
+  const { onRequestClose, order, onFinishOrder } = use(OrderContext)
 
   const items = order ?? []
   const table = items[0]?.order.table
   const clientName = items[0]?.order.name
+  const orderId = items[0]?.order.id
 
   const total = items.reduce(
     (sum, item) => sum + item.product.price * item.amount,
@@ -83,6 +84,7 @@ export function ModalOrder() {
 
           <button
             type="button"
+            onClick={() => orderId && onFinishOrder(orderId)}
             className="h-12 rounded-lg bg-green-900 font-semibold text-dark-900 transition-colors hover:bg-green-900/90"
           >
             Concluir Pedido

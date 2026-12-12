@@ -27,3 +27,23 @@ export async function getOrderDetail(order_id: string) {
     return { error: 'Não foi possível carregar o pedido' }
   }
 }
+
+export async function finishOrder(order_id: string) {
+  const token = await getCookieServer()
+
+  try {
+    await api.put(
+      '/order/finish',
+      { order_id },
+      { headers: { Authorization: `Bearer ${token}` } }
+    )
+
+    return { success: true }
+  } catch (err) {
+    if (isAxiosError(err)) {
+      console.log('ERRO FINISH:', err.response?.status, err.response?.data)
+    }
+
+    return { error: 'Não foi possível concluir o pedido' }
+  }
+}

@@ -1,5 +1,9 @@
 'use client'
-import { getOrderDetail } from '@/app/dashboard/service/actions/order'
+import {
+  finishOrder,
+  getOrderDetail
+} from '@/app/dashboard/service/actions/order'
+import { useRouter } from 'next/navigation'
 import { createContext, ReactNode, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -31,6 +35,7 @@ type OrderContextData = {
   onRequestOpen: (order_id: string) => Promise<void>
   onRequestClose: () => void
   order: OrderItemProps[]
+  onFinishOrder: (order_id: string) => Promise<void>
 }
 
 type OrderProviderProps = {
@@ -42,6 +47,7 @@ export const OrderContext = createContext({} as OrderContextData)
 export function OrderProvider({ children }: OrderProviderProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [order, setOrder] = useState<OrderItemProps[]>([])
+  const router = useRouter()
 
   async function onRequestOpen(order_id: string) {
     // console.log(order_id)
@@ -61,9 +67,22 @@ export function OrderProvider({ children }: OrderProviderProps) {
     setIsOpen(false)
   }
 
+  async function onFinishOrder(order_id: string) {
+    const result = await finishOrder(order_id)
+
+    if (result.error) {
+      toast.error(result.error)
+      return
+    }
+
+    toast.success('Pedido concluído com sucesso')
+    setIsOpen(false)
+    router.refresh()
+  }
+
   return (
     <OrderContext.Provider
-      value={{ isOpen, onRequestOpen, onRequestClose, order }}
+      value={{ isOpen, onRequestOpen, onRequestClose, order, onFinishOrder }}
     >
       {children}
     </OrderContext.Provider>
