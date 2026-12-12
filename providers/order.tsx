@@ -13,7 +13,7 @@ type OrderProviderProps = {
 
 export const OrderContext = createContext({} as OrderContextData)
 
-export function orderProvider({ children }: OrderProviderProps) {
+export function OrderProvider({ children }: OrderProviderProps) {
   const [isOpen, setIsOpen] = useState(false)
 
   function onRequestOpen() {
