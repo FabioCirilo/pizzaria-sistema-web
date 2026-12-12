@@ -6,11 +6,6 @@ import { use } from 'react'
 
 export function ModalOrder() {
   const { onRequestClose } = use(OrderContext)
-
-  function handleCloseModal() {
-    onRequestClose()
-  }
-
   return (
     <dialog
       open
@@ -20,7 +15,7 @@ export function ModalOrder() {
         <button
           type="button"
           aria-label="Fechar"
-          onClick={handleCloseModal}
+          onClick={onRequestClose}
           className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-gray-100 transition-colors hover:text-red-900"
         >
           <X size={40} />
