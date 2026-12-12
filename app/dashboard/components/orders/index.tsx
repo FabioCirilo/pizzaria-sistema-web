@@ -1,12 +1,22 @@
+'use client'
+
 import { OrderProps } from '@/lib/order.type'
 import { RefreshCcw } from 'lucide-react'
 import { ModalOrder } from '../modal'
+import { use } from 'react'
+import { OrderContext } from '@/providers/order'
 
 interface Props {
   orders: OrderProps[]
 }
 
 export function Orders({ orders }: Props) {
+  const { isOpen, onRequestOpen } = use(OrderContext)
+
+  function handleDetailOrder() {
+    onRequestOpen()
+  }
+
   return (
     <>
       <main className="mx-auto w-full max-w-6xl px-4 py-8">
@@ -29,6 +39,7 @@ export function Orders({ orders }: Props) {
             <button
               key={order.id}
               type="button"
+              onClick={handleDetailOrder}
               className="flex h-16 items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/5 pr-4 text-left transition-colors hover:border-green-900/50 hover:bg-white/10"
             >
               <div className="h-full w-2 shrink-0 bg-green-900" />
@@ -40,7 +51,7 @@ export function Orders({ orders }: Props) {
         </section>
       </main>
 
-      <ModalOrder />
+      {isOpen && <ModalOrder />}
     </>
   )
 }
