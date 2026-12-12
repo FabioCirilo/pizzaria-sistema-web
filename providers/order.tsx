@@ -1,7 +1,7 @@
 'use client'
-import { getCookieClient } from '@/lib/cookieClient'
-import { api } from '@/services/api'
+import { getOrderDetail } from '@/app/dashboard/service/actions/order'
 import { createContext, ReactNode, useState } from 'react'
+import { toast } from 'sonner'
 
 interface OrderItemProps {
   id: string
@@ -28,8 +28,9 @@ interface OrderItemProps {
 
 type OrderContextData = {
   isOpen: boolean
-  onRequestOpen: (order_id: string) => void
+  onRequestOpen: (order_id: string) => Promise<void>
   onRequestClose: () => void
+  order: OrderItemProps[]
 }
 
 type OrderProviderProps = {
@@ -45,19 +46,14 @@ export function OrderProvider({ children }: OrderProviderProps) {
   async function onRequestOpen(order_id: string) {
     // console.log(order_id)
 
-    const token = await getCookieClient()
+    const response = await getOrderDetail(order_id)
 
-    const response = await api.get('/order/detail', {
-      headers: {
-        Authorization: `Bearer ${token}`
-      },
-      params: {
-        order_id: order_id
-      }
-    })
+    if (response.error || !response.data) {
+      toast.error(response.error ?? 'Erro ao carregar o pedido')
+      return
+    }
 
-    console.log(response.data)
-
+    setOrder(response.data)
     setIsOpen(true)
   }
 
@@ -66,7 +62,9 @@ export function OrderProvider({ children }: OrderProviderProps) {
   }
 
   return (
-    <OrderContext.Provider value={{ isOpen, onRequestOpen, onRequestClose }}>
+    <OrderContext.Provider
+      value={{ isOpen, onRequestOpen, onRequestClose, order }}
+    >
       {children}
     </OrderContext.Provider>
   )

@@ -4,14 +4,29 @@ import { OrderContext } from '@/providers/order'
 import { X } from 'lucide-react'
 import { use } from 'react'
 
+const currency = new Intl.NumberFormat('pt-AO', {
+  style: 'currency',
+  currency: 'AOA'
+})
+
 export function ModalOrder() {
-  const { onRequestClose } = use(OrderContext)
+  const { onRequestClose, order } = use(OrderContext)
+
+  const items = order ?? []
+  const table = items[0]?.order.table
+  const clientName = items[0]?.order.name
+
+  const total = items.reduce(
+    (sum, item) => sum + item.product.price * item.amount,
+    0
+  )
+
   return (
     <dialog
       open
       className="fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center bg-black/70 px-4 text-white backdrop-blur-sm"
     >
-      <section className="relative w-full max-w-lg rounded-2xl border border-white/10 bg-dark-900 p-6 sm:p-8">
+      <section className="relative flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl border border-white/10 bg-dark-900 p-6 sm:p-8">
         <button
           type="button"
           aria-label="Fechar"
@@ -21,23 +36,50 @@ export function ModalOrder() {
           <X size={40} />
         </button>
 
-        <article className="flex flex-col gap-5">
+        <article className="flex min-h-0 flex-col gap-5">
           <h2 className="pr-12 text-xl font-bold text-white sm:text-2xl">
             Detalhes do pedido
           </h2>
 
           <span className="text-gray-100">
-            Mesa <b className="text-lg text-white">12</b>
+            Mesa <b className="text-lg text-white">{table ?? '-'}</b>
+            {clientName && <span> · {clientName}</span>}
           </span>
 
-          <section className="flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-4">
-            <span className="text-white">
-              1 - <b className="font-semibold text-green-900">Pizza Catupiry</b>
-            </span>
-            <span className="text-sm text-gray-100">
-              Pizza de frango com catupiry, com recheio
-            </span>
-          </section>
+          <div className="flex min-h-0 flex-col gap-3 overflow-y-auto">
+            {items.length === 0 ? (
+              <p className="text-center text-gray-100">
+                Este pedido ainda não tem itens.
+              </p>
+            ) : (
+              items.map(item => (
+                <section
+                  key={item.id}
+                  className="flex flex-col gap-1 rounded-xl border border-white/10 bg-white/5 p-4"
+                >
+                  <span className="text-white">
+                    {item.amount} -{' '}
+                    <b className="font-semibold text-green-900">
+                      {item.product.name}
+                    </b>
+                  </span>
+                  <span className="text-sm text-gray-100">
+                    {item.product.description}
+                  </span>
+                  <span className="text-sm text-white">
+                    {currency.format(item.product.price * item.amount)}
+                  </span>
+                </section>
+              ))
+            )}
+          </div>
+
+          <div className="flex items-center justify-between border-t border-white/10 pt-4">
+            <span className="text-gray-100">Total</span>
+            <strong className="text-lg text-white">
+              {currency.format(total)}
+            </strong>
+          </div>
 
           <button
             type="button"
