@@ -13,8 +13,8 @@ interface Props {
 export function Orders({ orders }: Props) {
   const { isOpen, onRequestOpen } = use(OrderContext)
 
-  function handleDetailOrder() {
-    onRequestOpen()
+  function handleDetailOrder(order_id: string) {
+    onRequestOpen(order_id)
   }
 
   return (
@@ -39,7 +39,7 @@ export function Orders({ orders }: Props) {
             <button
               key={order.id}
               type="button"
-              onClick={handleDetailOrder}
+              onClick={() => handleDetailOrder(order.id)}
               className="flex h-16 items-center gap-4 overflow-hidden rounded-xl border border-white/10 bg-white/5 pr-4 text-left transition-colors hover:border-green-900/50 hover:bg-white/10"
             >
               <div className="h-full w-2 shrink-0 bg-green-900" />
