@@ -5,8 +5,6 @@ import { ImageOff, X } from 'lucide-react'
 import Image from 'next/image'
 import { use } from 'react'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3333'
-
 const currency = new Intl.NumberFormat('pt-AO', {
   style: 'currency',
   currency: 'AOA'
