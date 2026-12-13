@@ -1,4 +1,5 @@
 import { api } from '@/services/api'
+import { isAxiosError } from 'axios'
 import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
@@ -15,6 +16,8 @@ export default function Signup() {
       return
     }
 
+    console.log('API URL:', process.env.NEXT_PUBLIC_API)
+
     try {
       await api.post('/users', {
         name,
@@ -22,8 +25,16 @@ export default function Signup() {
         password
       })
     } catch (err) {
-      console.log('Error')
-      console.log(err)
+      if (isAxiosError(err)) {
+        console.log(
+          'ERRO CADASTRO:',
+          err.code,
+          err.response?.status,
+          err.response?.data
+        )
+      } else {
+        console.log('ERRO CADASTRO:', err)
+      }
       return
     }
 
