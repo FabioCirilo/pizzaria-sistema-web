@@ -7,9 +7,6 @@ import { getCookieServer } from '@/lib/cookieServer'
 export async function getOrderDetail(order_id: string) {
   const token = await getCookieServer()
 
-  console.log('ORDER ID:', order_id)
-  console.log('TOKEN:', token ? 'existe' : 'vazio')
-
   try {
     const response = await api.get('/order/detail', {
       headers: { Authorization: `Bearer ${token}` },
