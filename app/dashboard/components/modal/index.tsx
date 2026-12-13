@@ -64,7 +64,7 @@ export function ModalOrder() {
                   <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-dark-900">
                     {item.product.image ? (
                       <Image
-                        src={`${API_URL}/files/${item.product.image}`}
+                        src={item.product.image}
                         alt={item.product.name}
                         fill
                         sizes="64px"
